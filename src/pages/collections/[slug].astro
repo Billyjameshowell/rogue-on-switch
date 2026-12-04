@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SiteHeader from '../../components/SiteHeader.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import CrossLinks from '../../components/CrossLinks.astro';
 import GameCards from '../../components/GameCards.astro';
@@ -20,11 +19,9 @@ const crumbs = [
 ];
 ---
 <BaseLayout title={documentTitle(model.h1)} description={model.description} crumbs={crumbs}>
-  <SiteHeader />
-  <main class="shell">
+  <main id="content">
     <Breadcrumb crumbs={crumbs} />
     <article class="detail">
-      <p class="kicker">Curated collection</p>
       <h1>{model.h1}</h1>
       <p>
         {model.picks.length} games match this price filter.

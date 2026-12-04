@@ -1,13 +1,17 @@
 ---
-import { plain, platformName } from '../lib/hubs.mjs';
-const { picks } = Astro.props;
+import { plain } from '../lib/hubs.mjs';
+
+const { picks, ranked = false } = Astro.props;
 ---
-<div class="related">
-  {picks.map((game) => (
-    <article>
-      <h2><a href={`/games/${game.slug}/`}>{game.title}</a></h2>
-      <p>{platformName(game)} | {plain(game.runLength)} | {plain(game.price)}</p>
+<ol class="manual-list">
+  {picks.map((game, index) => (
+    <li>
+      <a href={`/games/${game.slug}/`}>
+        {ranked && <span class="idx">{String(index + 1).padStart(2, '0')}</span>}
+        <span class="name">{game.title}</span>
+        <span class="ticket">{plain(game.runLength)} · {plain(game.price)} · {plain(game.coOp)}</span>
+      </a>
       <p>{plain(game.bestFor)}</p>
-    </article>
+    </li>
   ))}
-</div>
+</ol>

@@ -2,7 +2,6 @@
 import { render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SiteHeader from '../../components/SiteHeader.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { games } from '../../data/games';
 import { getGameAssetsBySiteSlug, researchFacts } from '../../data/research';
@@ -41,48 +40,55 @@ const jsonLd = {
 };
 ---
 <BaseLayout title={documentTitle(h1)} description={plain(game.summary)} image={socialImage} crumbs={crumbs}>
-  <SiteHeader />
-  <main class="shell">
+  <main id="content">
     <Breadcrumb crumbs={crumbs} />
-    <article class="detail">
-      <div class:list={['game-detail-hero', { 'has-cover': Boolean(cover) }]}>
-        <div>
-          <p class="kicker">{game.classification} · {game.playstyle}</p>
-          <h1>{game.title}<span class="on-platform"> on {platformName(game)}</span></h1>
-          <p>{plain(game.summary)}</p>
-          <p>
-            This page is filed under <a href={model.inline[0].href}>{model.inline[0].anchor}</a>
-            {model.inline[1] && <> and <a href={model.inline[1].href}>{model.inline[1].anchor}</a></>}.
-          </p>
-        </div>
+    <article class="entry">
+      <header class="entry-title">
+        <h1>{game.title}<span class="on-platform"> on {platformName(game)}</span></h1>
+        <p class="lede">{plain(game.summary)}</p>
+        <p>
+          This page is filed under <a href={model.inline[0].href}>{model.inline[0].anchor}</a>
+          {model.inline[1] && <> and <a href={model.inline[1].href}>{model.inline[1].anchor}</a></>}.
+        </p>
+      </header>
+      <div class:list={['entry-grid', { solo: !cover }]}>
         {cover && (
-          <Image
-            src={cover}
-            widths={[480, 960]}
-            sizes="(max-width: 760px) 100vw, 40vw"
-            alt={coverAlt(game)}
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
+          <figure class="plate">
+            <div class="plate-frame">
+              <span class="crops" aria-hidden="true"></span>
+              <Image
+              src={cover}
+              widths={[480, 960]}
+              sizes="(max-width: 860px) 100vw, 340px"
+              alt={coverAlt(game)}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+            </div>
+            <figcaption>Fig. 1. {game.title} cover.</figcaption>
+          </figure>
         )}
+        <dl class="spec">
+          <div><dt>Typical run</dt><dd>{plain(game.runLength)}</dd></div>
+          <div><dt>Regular US price</dt><dd>{plain(game.price)}</dd></div>
+          <div><dt>Co-op</dt><dd>{plain(game.coOp)}</dd></div>
+          <div><dt>Classification</dt><dd>{game.classification}</dd></div>
+          <div><dt>Playstyle</dt><dd><span class="stamp" data-play={game.playstyle}>{game.playstyle}</span></dd></div>
+          <div><dt>Difficulty</dt><dd>{plain(game.difficulty)}</dd></div>
+          {research && (
+            <>
+              <div><dt>Nintendo release</dt><dd>{research.data.release_date}</dd></div>
+              <div><dt>Players</dt><dd>{plain(research.data.players)}</dd></div>
+              <div><dt>Developer</dt><dd>{research.data.developer}</dd></div>
+            </>
+          )}
+        </dl>
       </div>
       <aside class="guide-callout">
         <p>{model.callout.body}</p>
         <a href={model.callout.href}>{model.callout.anchor}</a>
       </aside>
-      <div class="facts">
-        <div><b>Typical run</b>{plain(game.runLength)}</div>
-        <div><b>Regular US price</b>{plain(game.price)}</div>
-        <div><b>Co-op</b>{plain(game.coOp)}</div>
-        {research && (
-          <>
-            <div><b>Nintendo release</b>{research.data.release_date}</div>
-            <div><b>Players</b>{plain(research.data.players)}</div>
-            <div><b>Developer</b>{research.data.developer}</div>
-          </>
-        )}
-      </div>
       {research && (
         <section class="research-overview">
           <h2>What is {game.title}?</h2>
@@ -90,8 +96,16 @@ const jsonLd = {
         </section>
       )}
       <h2>Is {game.title} right for you?</h2>
-      <p><strong>Best for:</strong> {plain(game.bestFor)}</p>
-      <p><strong>Skip if:</strong> {plain(game.skipIf)}</p>
+      <div class="notes">
+        <div>
+          <h3>Best for</h3>
+          <p>{plain(game.bestFor)}</p>
+        </div>
+        <div>
+          <h3>Skip if</h3>
+          <p>{plain(game.skipIf)}</p>
+        </div>
+      </div>
       <h2>What carries between runs?</h2>
       <p>{plain(game.progression)}</p>
       <h2>How does it play on {platformName(game)}?</h2>
@@ -106,7 +120,7 @@ const jsonLd = {
         {model.related.map((item) => (
           <article>
             <h3><a href={`/games/${item.slug}/`}>{item.title}</a></h3>
-            <p>{item.playstyle} | {plain(item.runLength)}</p>
+            <p>{item.playstyle} · {plain(item.runLength)}</p>
           </article>
         ))}
       </div>
