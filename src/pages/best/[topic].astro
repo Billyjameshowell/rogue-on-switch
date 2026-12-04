@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SiteHeader from '../../components/SiteHeader.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import CrossLinks from '../../components/CrossLinks.astro';
 import GameCards from '../../components/GameCards.astro';
@@ -33,11 +32,9 @@ const jsonLd = {
 };
 ---
 <BaseLayout title={documentTitle(model.h1)} description={model.description} crumbs={crumbs}>
-  <SiteHeader />
-  <main class="shell">
+  <main id="content">
     <Breadcrumb crumbs={crumbs} />
     <article class="detail">
-      <p class="kicker">Editorial guide</p>
       <h1>{model.h1}</h1>
       <p>
         {model.picks.length} games are on this list.
@@ -46,7 +43,7 @@ const jsonLd = {
       <h2>{model.question}</h2>
       <p>{model.answer(first)}</p>
       <CrossLinks links={model.links} />
-      <GameCards picks={model.picks} />
+      <GameCards picks={model.picks} ranked />
     </article>
   </main>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

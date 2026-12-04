@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T23:19:47Z",
+  "title": "Design System: Rogue On Switch",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Black Ink",
+        "canonical": "#16181c",
+        "tonalRamp": [
+          "#090b0f",
+          "#232529",
+          "#404247",
+          "#5f6166",
+          "#808288",
+          "#a2a5aa",
+          "#c6c9cf",
+          "#eceef4"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#243044",
+        "tonalRamp": [
+          "#030b1c",
+          "#1a2538",
+          "#364257",
+          "#546278",
+          "#75839b",
+          "#97a6bf",
+          "#bbcae4",
+          "#e5efff"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Near-White Sheet",
+        "canonical": "#f7f8f6",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#414241",
+          "#616160",
+          "#828381",
+          "#a4a5a3",
+          "#c8c9c7",
+          "#eeefed"
+        ]
+      },
+      "desk": {
+        "role": "neutral",
+        "displayName": "Cool Desk",
+        "canonical": "#d5dbe3",
+        "tonalRamp": [
+          "#080b11",
+          "#21252b",
+          "#3e4249",
+          "#5d6269",
+          "#7d838a",
+          "#a0a6ad",
+          "#c4cad2",
+          "#e9eff7"
+        ]
+      },
+      "cobalt": {
+        "role": "primary",
+        "displayName": "Cobalt Cover",
+        "canonical": "#123a86",
+        "tonalRamp": [
+          "#00003c",
+          "#001b64",
+          "#143c88",
+          "#335ead",
+          "#5380d3",
+          "#75a4f9",
+          "#accaff",
+          "#e6efff"
+        ]
+      },
+      "highlight": {
+        "role": "primary",
+        "displayName": "Yellow Marker",
+        "canonical": "#ffe45c",
+        "tonalRamp": [
+          "#110b00",
+          "#2d2500",
+          "#4d4200",
+          "#716100",
+          "#978200",
+          "#bea500",
+          "#e4c93c",
+          "#fff0a5"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#c5cad3",
+        "tonalRamp": [
+          "#080b11",
+          "#21252c",
+          "#3e4249",
+          "#5d6169",
+          "#7e828b",
+          "#a0a5ae",
+          "#c4c9d2",
+          "#eaeff8"
+        ]
+      },
+      "action": {
+        "role": "tertiary",
+        "displayName": "Action Stamp",
+        "canonical": "#9d2b22",
+        "tonalRamp": [
+          "#230000",
+          "#4f0000",
+          "#800504",
+          "#a6342a",
+          "#cd584b",
+          "#f57c6d",
+          "#ffb3a7",
+          "#ffe9e5"
+        ]
+      },
+      "cards": {
+        "role": "tertiary",
+        "displayName": "Cards Stamp",
+        "canonical": "#1a5696",
+        "tonalRamp": [
+          "#000927",
+          "#00244e",
+          "#004180",
+          "#2862a3",
+          "#4a85c9",
+          "#6da8ef",
+          "#a3cdff",
+          "#e3f0ff"
+        ]
+      },
+      "tactics": {
+        "role": "tertiary",
+        "displayName": "Tactics Stamp",
+        "canonical": "#2c6b32",
+        "tonalRamp": [
+          "#001100",
+          "#002f05",
+          "#0b5018",
+          "#327138",
+          "#559458",
+          "#77b77a",
+          "#9bdd9d",
+          "#c9ffcb"
+        ]
+      },
+      "shooter": {
+        "role": "tertiary",
+        "displayName": "Shooter Stamp",
+        "canonical": "#5c3d86",
+        "tonalRamp": [
+          "#14002b",
+          "#300c54",
+          "#4e2e76",
+          "#6d4f99",
+          "#8f70be",
+          "#b293e4",
+          "#d4bbff",
+          "#f1eaff"
+        ]
+      },
+      "coop": {
+        "role": "tertiary",
+        "displayName": "Co-op Stamp",
+        "canonical": "#0d6b68",
+        "tonalRamp": [
+          "#000f0f",
+          "#002c2b",
+          "#004d4b",
+          "#156f6c",
+          "#40918e",
+          "#65b5b1",
+          "#8adad6",
+          "#b4fffb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Cover title only, white on cobalt, max 18ch while the cover is two columns. The clamp floor is 2.35rem."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Interior page titles. Below 640px these titles are 2.15rem."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings. The cover contents heading is 1.35rem; research headings sit at 1.45rem."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text at 17px. Measure 68ch. Cover lede is 1.02rem over 46ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase chart headers and the independence pill, 0.72rem, weight 700, tracking 0.04em."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 18px 40px rgba(18, 28, 48, 0.16)",
+        "purpose": "Lifts the paper manual off the desk. Used once, on the sheet."
+      },
+      {
+        "name": "start",
+        "value": "0 8px 18px rgba(0, 0, 0, 0.2)",
+        "purpose": "Lifts the paper start action off the cobalt cover."
+      },
+      {
+        "name": "binding-stripe",
+        "value": "inset 0 5px 0 var(--cobalt)",
+        "purpose": "The 5px cobalt bar across the top of the running head. A printed edge, not a drop."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The sheet’s easing, from --ease. Leaders and chart rows use it."
+      },
+      {
+        "name": "leader",
+        "value": "700ms",
+        "purpose": "Contents leaders draw once on load. Later rows wait 70ms, 140ms, 210ms, and 280ms. Reduced motion shows them drawn."
+      },
+      {
+        "name": "row",
+        "value": "180ms",
+        "purpose": "Chart-cell background moving to the yellow marker."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "860px"
+      },
+      {
+        "name": "narrow",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Start action",
+      "kind": "button",
+      "refersTo": "button-start",
+      "description": "The paper label on the cobalt cover. Hover and focus take the yellow marker.",
+      "html": "<div class=\"ds-cover-pad\"><a class=\"ds-start\" href=\"#reference\">Open the reference chart</a></div>",
+      "css": ".ds-cover-pad { background: var(--cobalt, #123a86); padding: 18px; }\n.ds-start {\n  display: inline-flex;\n  align-items: center;\n  min-height: 48px;\n  padding: 0 18px;\n  background: var(--paper, #f7f8f6);\n  color: var(--cobalt, #123a86);\n  font-family: Archivo, \"Arial Narrow\", sans-serif;\n  font-size: 17px;\n  font-weight: 800;\n  text-decoration: none;\n  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);\n}\n.ds-start:hover { background: var(--highlight, #ffe45c); color: var(--ink, #16181c); }\n.ds-start:focus-visible {\n  background: var(--highlight, #ffe45c);\n  color: var(--ink, #16181c);\n  outline: 2px solid var(--cobalt, #123a86);\n  outline-offset: 3px;\n}"
+    },
+    {
+      "name": "Running head",
+      "kind": "nav",
+      "refersTo": "running-head",
+      "description": "Sticky sheet head: wordmark, section links, and the cobalt binding bar.",
+      "html": "<header class=\"ds-running\">\n  <a class=\"ds-brand\" href=\"/\"><strong>Rogue</strong><span>On Switch</span></a>\n  <nav aria-label=\"Primary\">\n    <a href=\"/games/\">Games</a>\n    <a href=\"/best/best-roguelikes-on-nintendo-switch/\">Best</a>\n    <a href=\"/genre/action/\">Genres</a>\n    <a href=\"/features/local-co-op/\">Features</a>\n    <a href=\"/collections/hidden-gems/\">Collections</a>\n  </nav>\n  <a class=\"ds-index\" href=\"/games/\">All games</a>\n</header>",
+      "css": ".ds-running {\n  display: flex;\n  align-items: center;\n  gap: 22px;\n  min-height: 64px;\n  padding: 10px 28px 10px 32px;\n  background: var(--paper, #f7f8f6);\n  color: var(--ink, #16181c);\n  border-bottom: 1px solid var(--rule, #c5cad3);\n  box-shadow: inset 0 5px 0 var(--cobalt, #123a86);\n  font-family: Archivo, \"Arial Narrow\", sans-serif;\n}\n.ds-brand { display: flex; flex-direction: column; min-width: 9.5rem; line-height: 1; color: inherit; text-decoration: none; }\n.ds-brand strong { color: var(--cobalt, #123a86); font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; }\n.ds-brand span { margin-top: 3px; color: var(--ink-soft, #243044); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }\n.ds-running nav { display: flex; flex: 1; flex-wrap: wrap; gap: 2px; }\n.ds-running nav a, .ds-index {\n  padding: 6px 10px;\n  color: inherit;\n  font-weight: 700;\n  font-size: 0.95rem;\n  text-decoration: none;\n}\n.ds-index { margin-left: auto; color: var(--cobalt, #123a86); font-weight: 800; }\n.ds-running nav a:hover, .ds-index:hover { background: var(--highlight, #ffe45c); color: var(--ink, #16181c); }\n.ds-running nav a:focus-visible, .ds-index:focus-visible {\n  background: var(--highlight, #ffe45c);\n  color: var(--ink, #16181c);\n  outline: 2px solid var(--cobalt, #123a86);\n  outline-offset: 3px;\n}"
+    },
+    {
+      "name": "Contents index",
+      "kind": "custom",
+      "refersTo": "cover",
+      "description": "The cover’s right-hand index. Dotted leaders draw once; the name takes the marker on hover.",
+      "html": "<div class=\"ds-cover\">\n  <span class=\"ds-crops\" aria-hidden=\"true\"></span>\n  <nav class=\"ds-contents\" aria-label=\"Playstyles\">\n    <h2>Contents</h2>\n    <ol>\n      <li>\n        <a href=\"/genre/action/\"><span>1</span><span class=\"ds-name\">Action</span><span class=\"ds-leader\" aria-hidden=\"true\"></span></a>\n        <span class=\"ds-blurb\">Fast reflexes, close combat, pure adrenaline.</span>\n      </li>\n      <li>\n        <a href=\"/genre/cards/\"><span>2</span><span class=\"ds-name\">Cards</span><span class=\"ds-leader\" aria-hidden=\"true\"></span></a>\n        <span class=\"ds-blurb\">Deckbuilding and tactical card combat.</span>\n      </li>\n      <li>\n        <a href=\"/genre/tactics/\"><span>3</span><span class=\"ds-name\">Tactics</span><span class=\"ds-leader\" aria-hidden=\"true\"></span></a>\n        <span class=\"ds-blurb\">Grid-based strategy and careful planning.</span>\n      </li>\n      <li>\n        <a href=\"/genre/shooter/\"><span>4</span><span class=\"ds-name\">Shooter</span><span class=\"ds-leader\" aria-hidden=\"true\"></span></a>\n        <span class=\"ds-blurb\">Guns, bullets, and screen-clearing chaos.</span>\n      </li>\n      <li>\n        <a href=\"/genre/co-op/\"><span>5</span><span class=\"ds-name\">Co-op</span><span class=\"ds-leader\" aria-hidden=\"true\"></span></a>\n        <span class=\"ds-blurb\">Team up with friends for chaotic co-op runs.</span>\n      </li>\n    </ol>\n  </nav>\n</div>",
+      "css": ".ds-cover { position: relative; background: var(--cobalt, #123a86); color: #f4f7fc; padding: 28px 32px 26px; font-family: Archivo, \"Arial Narrow\", sans-serif; }\n.ds-contents h2 { margin: 0 0 10px; color: white; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }\n.ds-contents ol { list-style: none; margin: 0; padding: 0; }\n.ds-contents a {\n  display: grid;\n  grid-template-columns: 1.4rem minmax(4.5rem, auto) 1fr;\n  gap: 8px;\n  align-items: baseline;\n  padding: 7px 0;\n  color: white;\n  font-weight: 400;\n  text-decoration: none;\n}\n.ds-contents a:hover .ds-name, .ds-contents a:focus-visible .ds-name { background: var(--highlight, #ffe45c); color: var(--ink, #16181c); }\n.ds-contents a:focus-visible { outline: 2px solid var(--cobalt, #123a86); outline-offset: 3px; }\n.ds-leader { height: 0; border-bottom: 1px dotted currentColor; opacity: 0.7; transform-origin: left center; animation: ds-draw-leader 700ms cubic-bezier(0.16, 1, 0.3, 1) both; }\n.ds-contents li:nth-child(2) .ds-leader { animation-delay: 70ms; }\n.ds-contents li:nth-child(3) .ds-leader { animation-delay: 140ms; }\n.ds-contents li:nth-child(4) .ds-leader { animation-delay: 210ms; }\n.ds-contents li:nth-child(5) .ds-leader { animation-delay: 280ms; }\n@keyframes ds-draw-leader { from { transform: scaleX(0); } to { transform: scaleX(1); } }\n.ds-blurb { display: block; margin: -2px 0 6px 1.9rem; color: #d5e2f7; font-size: 0.86rem; line-height: 1.3; }\n.ds-crops {\n  position: absolute;\n  inset: 10px;\n  color: currentColor;\n  pointer-events: none;\n  background:\n    linear-gradient(currentColor, currentColor) 0 0 / 16px 1px no-repeat,\n    linear-gradient(currentColor, currentColor) 0 0 / 1px 16px no-repeat,\n    linear-gradient(currentColor, currentColor) 100% 0 / 16px 1px no-repeat,\n    linear-gradient(currentColor, currentColor) 100% 0 / 1px 16px no-repeat,\n    linear-gradient(currentColor, currentColor) 0 100% / 16px 1px no-repeat,\n    linear-gradient(currentColor, currentColor) 0 100% / 1px 16px no-repeat,\n    linear-gradient(currentColor, currentColor) 100% 100% / 16px 1px no-repeat,\n    linear-gradient(currentColor, currentColor) 100% 100% / 1px 16px no-repeat;\n}\n@media (prefers-reduced-motion: reduce) { .ds-leader { animation: none; } }"
+    },
+    {
+      "name": "Playstyle stamps",
+      "kind": "chip",
+      "refersTo": "stamp-action",
+      "description": "Small bordered labels. Playstyle hue is the ink only, and only inside the chart or the spec.",
+      "html": "<p class=\"ds-stamps\"><span class=\"ds-stamp\" data-play=\"Action\">Action</span> <span class=\"ds-stamp\" data-play=\"Cards\">Cards</span> <span class=\"ds-stamp\" data-play=\"Tactics\">Tactics</span> <span class=\"ds-stamp\" data-play=\"Shooter\">Shooter</span> <span class=\"ds-stamp\" data-play=\"Co-op\">Co-op</span></p>",
+      "css": ".ds-stamps { margin: 0; font-family: Archivo, \"Arial Narrow\", sans-serif; }\n.ds-stamp {\n  display: inline-block;\n  padding: 2px 6px 1px;\n  border: 1px solid currentColor;\n  color: var(--ink, #16181c);\n  font-family: Archivo, \"Arial Narrow\", sans-serif;\n  font-size: 0.68rem;\n  font-weight: 800;\n  letter-spacing: 0.06em;\n  line-height: 1.4;\n  text-transform: uppercase;\n  white-space: nowrap;\n}\n.ds-stamp[data-play=\"Action\"] { color: var(--action, #9d2b22); }\n.ds-stamp[data-play=\"Cards\"] { color: var(--cards, #1a5696); }\n.ds-stamp[data-play=\"Tactics\"] { color: var(--tactics, #2c6b32); }\n.ds-stamp[data-play=\"Shooter\"] { color: var(--shooter, #5c3d86); }\n.ds-stamp[data-play=\"Co-op\"] { color: var(--coop, #0d6b68); }"
+    },
+    {
+      "name": "Independence stamp",
+      "kind": "chip",
+      "refersTo": "checked-stamp",
+      "description": "The cover’s tilted pill. It levels when the cover stacks to one column.",
+      "html": "<div class=\"ds-cover-pad\"><p class=\"ds-checked\">Independent. Not affiliated with Nintendo.</p></div>",
+      "css": ".ds-cover-pad { background: var(--cobalt, #123a86); padding: 28px 32px; }\n.ds-checked {\n  display: inline-block;\n  max-width: 16rem;\n  margin: 0;\n  padding: 8px 12px;\n  border: 1.5px solid #f4f7fc;\n  border-radius: 999px;\n  color: #f4f7fc;\n  font-family: Archivo, \"Arial Narrow\", sans-serif;\n  font-size: 0.72rem;\n  font-weight: 700;\n  letter-spacing: 0.04em;\n  line-height: 1.35;\n  text-transform: uppercase;\n  transform: rotate(-5deg);\n}"
+    },
+    {
+      "name": "Reference chart",
+      "kind": "custom",
+      "refersTo": "table-header",
+      "description": "The comparison table. A row takes the marker on hover and when focus is inside it.",
+      "html": "<div class=\"ds-scroll\"><table class=\"ds-table\">\n  <thead><tr><th>Game</th><th>Run</th><th>Price</th><th>Genre</th><th>Playstyle</th><th>Co-op</th></tr></thead>\n  <tbody>\n    <tr>\n      <td><a class=\"ds-game\" href=\"/games/hades/\">Hades</a></td>\n      <td>30-60 min</td><td>$24.99</td><td>Action, Roguelite</td>\n      <td><span class=\"ds-stamp\" data-play=\"Action\">Action</span></td><td>No</td>\n    </tr>\n    <tr>\n      <td><a class=\"ds-game\" href=\"/games/slay-the-spire/\">Slay the Spire</a></td>\n      <td>30-90 min</td><td>$24.99</td><td>Deckbuilding, Roguelike</td>\n      <td><span class=\"ds-stamp\" data-play=\"Cards\">Cards</span></td><td>No</td>\n    </tr>\n  </tbody>\n</table></div>",
+      "css": ".ds-scroll { background: var(--paper, #f7f8f6); color: var(--ink, #16181c); font-family: Archivo, \"Arial Narrow\", sans-serif; font-size: 17px; }\n.ds-table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }\n.ds-table th {\n  padding: 10px 12px;\n  background: var(--cobalt, #123a86);\n  color: white;\n  font-size: 0.72rem;\n  font-weight: 700;\n  letter-spacing: 0.04em;\n  text-align: left;\n  text-transform: uppercase;\n  white-space: nowrap;\n}\n.ds-table td {\n  padding: 10px 12px;\n  border-bottom: 1px solid var(--rule, #c5cad3);\n  background-color: transparent;\n  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);\n  vertical-align: middle;\n}\n.ds-table tbody tr:hover td, .ds-table tbody tr:focus-within td { background-color: var(--highlight, #ffe45c); }\n.ds-game { color: inherit; font-weight: 700; text-decoration: none; }\n.ds-game:hover { text-decoration: underline; text-underline-offset: 3px; }\n.ds-game:focus-visible { outline: 2px solid var(--cobalt, #123a86); outline-offset: 3px; }\n.ds-stamp {\n  display: inline-block;\n  padding: 2px 6px 1px;\n  border: 1px solid currentColor;\n  color: var(--ink, #16181c);\n  font-family: Archivo, \"Arial Narrow\", sans-serif;\n  font-size: 0.68rem;\n  font-weight: 800;\n  letter-spacing: 0.06em;\n  line-height: 1.4;\n  text-transform: uppercase;\n  white-space: nowrap;\n}\n.ds-stamp[data-play=\"Action\"] { color: var(--action, #9d2b22); }\n.ds-stamp[data-play=\"Cards\"] { color: var(--cards, #1a5696); }\n.ds-stamp[data-play=\"Tactics\"] { color: var(--tactics, #2c6b32); }\n.ds-stamp[data-play=\"Shooter\"] { color: var(--shooter, #5c3d86); }\n.ds-stamp[data-play=\"Co-op\"] { color: var(--coop, #0d6b68); }\n@media (prefers-reduced-motion: reduce) { .ds-table td { transition: none; } }"
+    },
+    {
+      "name": "Notes",
+      "kind": "card",
+      "refersTo": "note",
+      "description": "Paired Best for / Skip if panels. Flat, square, hairline border.",
+      "html": "<div class=\"ds-notes\">\n  <div><h3>Best for</h3><ul><li>Players who want fast combat and a story that keeps going</li></ul></div>\n  <div><h3>Skip if</h3><ul><li>You prefer turn-based or slow combat</li></ul></div>\n</div>",
+      "css": ".ds-notes {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 14px;\n  background: var(--paper, #f7f8f6);\n  color: var(--ink, #16181c);\n  font-family: Archivo, \"Arial Narrow\", sans-serif;\n  font-size: 17px;\n  line-height: 1.5;\n}\n.ds-notes div { padding: 14px 16px 8px; border: 1px solid var(--rule, #c5cad3); }\n.ds-notes h3 { margin: 0 0 8px; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.04em; line-height: 1.05; text-transform: uppercase; }\n.ds-notes ul { margin: 0; padding-left: 1.1em; }\n.ds-notes li { margin: 0 0 6px; }"
+    },
+    {
+      "name": "Plate",
+      "kind": "custom",
+      "description": "An image plate with registration crosshairs and a small-caps caption.",
+      "html": "<figure class=\"ds-plate\">\n  <div class=\"ds-frame\"><span class=\"ds-crops\" aria-hidden=\"true\"></span><div class=\"ds-photo\"></div></div>\n  <figcaption>Fig. 1. Hades, the action pick.</figcaption>\n</figure>",
+      "css": ".ds-plate { margin: 0; color: var(--ink, #16181c); font-family: Archivo, \"Arial Narrow\", sans-serif; max-width: 340px; }\n.ds-frame { position: relative; }\n.ds-photo { display: block; width: 100%; aspect-ratio: 16 / 10; background: var(--desk, #d5dbe3); }\n.ds-plate figcaption { margin-top: 8px; color: var(--ink-soft, #243044); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }\n.ds-crops {\n  position: absolute;\n  inset: 10px;\n  color: currentColor;\n  pointer-events: none;\n  background:\n    linear-gradient(currentColor, currentColor) 0 0 / 16px 1px no-repeat,\n    linear-gradient(currentColor, currentColor) 0 0 / 1px 16px no-repeat,\n    linear-gradient(currentColor, currentColor) 100% 0 / 16px 1px no-repeat,\n    linear-gradient(currentColor, currentColor) 100% 0 / 1px 16px no-repeat,\n    linear-gradient(currentColor, currentColor) 0 100% / 16px 1px no-repeat,\n    linear-gradient(currentColor, currentColor) 0 100% / 1px 16px no-repeat,\n    linear-gradient(currentColor, currentColor) 100% 100% / 16px 1px no-repeat,\n    linear-gradient(currentColor, currentColor) 100% 100% / 1px 16px no-repeat;\n}"
+    },
+    {
+      "name": "Manual list",
+      "kind": "custom",
+      "description": "A filed list of games: cobalt index, title, and a tabular ticket of run, price, and co-op.",
+      "html": "<ol class=\"ds-manual\">\n  <li>\n    <a href=\"/games/hades/\"><span class=\"ds-idx\">01</span><span class=\"ds-name\">Hades</span><span class=\"ds-ticket\">30-60 min · $24.99 · No</span></a>\n    <p>Players who want fast combat and a story that keeps going</p>\n  </li>\n</ol>",
+      "css": ".ds-manual { list-style: none; margin: 0; padding: 0; background: var(--paper, #f7f8f6); color: var(--ink, #16181c); font-family: Archivo, \"Arial Narrow\", sans-serif; font-size: 17px; line-height: 1.5; }\n.ds-manual li { padding: 12px 0; border-bottom: 1px solid var(--rule, #c5cad3); }\n.ds-manual a {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  gap: 10px 14px;\n  align-items: baseline;\n  color: inherit;\n  font-weight: 800;\n  text-decoration: none;\n}\n.ds-manual a:hover { background: var(--highlight, #ffe45c); }\n.ds-manual a:focus-visible { outline: 2px solid var(--cobalt, #123a86); outline-offset: 3px; background: var(--highlight, #ffe45c); }\n.ds-idx { color: var(--cobalt, #123a86); font-variant-numeric: tabular-nums; }\n.ds-ticket { color: var(--ink-soft, #243044); font-weight: 700; font-size: 0.92rem; font-variant-numeric: tabular-nums; white-space: nowrap; }\n.ds-manual p { max-width: 68ch; margin: 6px 0 0; color: var(--ink-soft, #243044); font-weight: 400; }\n@media (prefers-reduced-motion: reduce) { .ds-manual a { transition: none; } }"
+    },
+    {
+      "name": "Spec",
+      "kind": "custom",
+      "description": "The game-page fact grid. Terms are cobalt small caps; values are tabular.",
+      "html": "<dl class=\"ds-spec\">\n  <div><dt>Typical run</dt><dd>30-60 min</dd></div>\n  <div><dt>Regular US price</dt><dd>$24.99</dd></div>\n  <div><dt>Co-op</dt><dd>No</dd></div>\n  <div><dt>Classification</dt><dd>Roguelite</dd></div>\n  <div><dt>Playstyle</dt><dd><span class=\"ds-stamp\" data-play=\"Action\">Action</span></dd></div>\n  <div><dt>Difficulty</dt><dd>Medium</dd></div>\n</dl>",
+      "css": ".ds-spec {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  margin: 0;\n  border-top: 1px solid var(--rule, #c5cad3);\n  border-left: 1px solid var(--rule, #c5cad3);\n  background: var(--paper, #f7f8f6);\n  color: var(--ink, #16181c);\n  font-family: Archivo, \"Arial Narrow\", sans-serif;\n  font-size: 17px;\n}\n.ds-spec div { padding: 12px 14px; border-right: 1px solid var(--rule, #c5cad3); border-bottom: 1px solid var(--rule, #c5cad3); }\n.ds-spec dt { margin: 0 0 4px; color: var(--cobalt, #123a86); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; }\n.ds-spec dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }\n.ds-stamp {\n  display: inline-block;\n  padding: 2px 6px 1px;\n  border: 1px solid currentColor;\n  color: var(--ink, #16181c);\n  font-family: Archivo, \"Arial Narrow\", sans-serif;\n  font-size: 0.68rem;\n  font-weight: 800;\n  letter-spacing: 0.06em;\n  line-height: 1.4;\n  text-transform: uppercase;\n  white-space: nowrap;\n}\n.ds-stamp[data-play=\"Action\"] { color: var(--action, #9d2b22); }\n.ds-stamp[data-play=\"Cards\"] { color: var(--cards, #1a5696); }\n.ds-stamp[data-play=\"Tactics\"] { color: var(--tactics, #2c6b32); }\n.ds-stamp[data-play=\"Shooter\"] { color: var(--shooter, #5c3d86); }\n.ds-stamp[data-play=\"Co-op\"] { color: var(--coop, #0d6b68); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Player's Manual",
+    "overview": "Rogue On Switch is built as a player's manual. A cobalt cover holds the title, a single start action, and a contents index whose entries are tied with dotted leaders. The same sheet continues underneath in near-white paper on a cool desk: a sticky running head, the reference chart, a plate, paired notes, and lists. Black ink and Archivo carry every word.\n\nColor has a job. Cobalt prints the cover, the chart header, the links, the wordmark, and the focus outline. The yellow marker behaves like a highlighter: text selection, hover, and the focus states that share those hover rules. The five playstyle hues appear only as the ink of a small stamp in the chart and in the spec. Depth is the sheet lifted off the desk; panels inside the sheet are flat, ruled, and square, with registration crosshairs on the cover and on plates.\n\nTitles and the start action use weight 800. Section links use weight 700. Body copy is the regular weight at 17px. Figures in the chart and the spec are tabular. Contents leaders draw once over 700ms, and a chart row takes the marker in 180ms. Reduced motion shows both in their finished state.",
+    "keyCharacteristics": [
+      "Cobalt cover, near-white sheet, cool desk",
+      "Archivo at three weights, black ink",
+      "Yellow marker for hover, selection, and matching focus",
+      "Playstyle color only as stamp ink",
+      "Square plates, hairline rules, registration crosshairs",
+      "One soft shadow under the whole sheet"
+    ],
+    "rules": [
+      {
+        "name": "The Cover Rule",
+        "body": "Cobalt (#123a86) is the cover plate, the chart header, text links, the wordmark, the scrollbar thumb, and the 2px focus outline. Interior sheets stay paper (#f7f8f6).",
+        "section": "colors"
+      },
+      {
+        "name": "The Marker Rule",
+        "body": "The yellow marker (#ffe45c) colors text selection, hover, and the focus states that share those hover rules: the start action, running-head links, contents names, and chart rows. It is never a resting fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stamp Rule",
+        "body": "Action (#9d2b22), Cards (#1a5696), Tactics (#2c6b32), Shooter (#5c3d86), and Co-op (#0d6b68) are stamp ink. Each stamp is uppercase, 0.68rem, weight 800, with a 1px border in its own color, and it sits in the chart or the spec. Those hues do not fill backgrounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Face Rule",
+        "body": "Archivo, with Arial Narrow behind it, sets every role. Titles, the start action, list titles, and the \"All games\" link are weight 800. Section links, chart headers, and chart row names are weight 700. Body copy is the regular weight at 17px.",
+        "section": "typography"
+      },
+      {
+        "name": "The Measure Rule",
+        "body": "Prose measure is 68ch. The cover lede is 46ch. The cover title is 18ch until the cover stacks.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figure Rule",
+        "body": "The chart, the spec values, list tickets, and related-game meta use tabular numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Manual Sheet Rule",
+        "body": "The sheet is paper, max-width 1180px, with 28px of margin above and 48px below on the desk. Interior sections inset 28px 36px. The cover insets 28px 32px 26px. At 860px the outer margin goes to zero and the cover, spotlight, notes, entry grid, and colophon stack. At 640px the inset is 16px and the running head wraps.",
+        "section": "layout"
+      },
+      {
+        "name": "The Sheet Rule",
+        "body": "One soft shadow, 0 18px 40px rgba(18, 28, 48, 0.16), lifts the manual off the desk. A 22px tint along the sheet's left edge reads as the binding gutter. Inside the sheet, panels are flat and separated by a 1px rule. The start action carries its own soft shadow, 0 8px 18px rgba(0, 0, 0, 0.2). The running head's top edge is a 5px cobalt bar, inset, with no blur.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Plate Rule",
+        "body": "Corners are square. The independence line is a pill (999px) with a 1.5px border, rotated −5deg on the two-column cover and set level once the cover stacks.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Crosshair Rule",
+        "body": "Registration marks are a 16px by 1px cross in each corner, inset 10px, on the cover and on image plates.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Highlighter Row Rule",
+        "body": "Hover and focus-within paint the whole chart row with the marker. The background transition is 180ms. The game name underlines, with a 3px offset.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do print the manual as a near-white sheet (#f7f8f6), at most 1180px wide, on the cool desk (#d5dbe3).",
+      "Do use cobalt (#123a86) for the cover, chart headers, text links, the wordmark, the scrollbar thumb, and the 2px focus outline offset 3px.",
+      "Do mark text selection, hover, and the matching focus states with the yellow marker (#ffe45c).",
+      "Do keep each playstyle hue inside its 1px stamp, and set chart, spec, and ticket figures in tabular numerals.",
+      "Do separate interior regions with a 1px hairline (#c5cad3), and put registration crosshairs on the cover and on plates.",
+      "Do hold reading copy to 68ch, the cover lede to 46ch, and the two-column cover title to 18ch."
+    ],
+    "donts": [
+      "Don't use the yellow marker as a resting fill on a button, cover, header, or chart cell.",
+      "Don't paint a row, section, or button with a playstyle hue.",
+      "Don't add a second typeface, a pixel display face, or glyph icons.",
+      "Don't use a hard, unblurred offset shadow to lift a surface. Lift is limited to the sheet shadow and the start action's soft shadow. The running head keeps its 5px inset cobalt bar.",
+      "Don't round corners outside the independence pill, and don't tilt that pill once the cover has stacked.",
+      "Don't place a kicker or eyebrow above a headline. The small uppercase \"On Switch\" is the wordmark's second line, in the running head and the colophon.",
+      "Don't use Nintendo logos, or style the directory as an official Nintendo surface. The independence line stays on the cover."
+    ]
+  }
+}

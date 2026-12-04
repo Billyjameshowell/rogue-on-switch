@@ -1,4 +1,7 @@
 ---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
 const {
   title,
   description = 'Roguelikes and roguelites on Nintendo Switch, with run length, price, and co-op.',
@@ -25,12 +28,37 @@ const breadcrumbLd = crumbs.length
     }
   : null;
 ---
-<!doctype html><html lang="en"><head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width" />
-  <title>{title}</title><meta name="description" content={description} /><link rel="canonical" href={canonical} />
-  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} />
-  {socialImage && <><meta property="og:image" content={socialImage} /><meta name="twitter:image" content={socialImage} /></>}
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="/favicon.svg" />
-  {breadcrumbLd && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />}
-</head><body><slot /><style is:global>@import '../styles/global.css';</style></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    {socialImage && (
+      <>
+        <meta property="og:image" content={socialImage} />
+        <meta name="twitter:image" content={socialImage} />
+      </>
+    )}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" />
+    {breadcrumbLd && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />}
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="manual">
+      <SiteHeader />
+      <slot />
+      <SiteFooter />
+    </div>
+    <style is:global>
+      @import '../styles/global.css';
+    </style>
+  </body>
+</html>

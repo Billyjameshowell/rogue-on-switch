@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+export type GameRow = {
+  slug: string;
+  title: string;
+  runLength: string;
+  price: string;
+  genreLabel: string;
+  playstyle: string;
+  coOp: string;
+  cover?: ImageMetadata;
+};
+
+const { rows, caption, hideCaption = false } = Astro.props as {
+  rows: GameRow[];
+  caption: string;
+  hideCaption?: boolean;
+};
+---
+{!hideCaption && <p class="table-note">{caption}</p>}
+<div class="table-scroll">
+<table class="game-table">
+  <caption class="sr-only">{caption}</caption>
+  <thead>
+    <tr>
+      <th>Game</th>
+      <th>Run</th>
+      <th>Price</th>
+      <th>Genre</th>
+      <th>Playstyle</th>
+      <th>Co-op</th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map((game) => (
+      <tr>
+        <td>
+          <a class="game-cell" href={`/games/${game.slug}/`}>
+            {game.cover && <Image class="game-thumbnail" src={game.cover} width={144} height={80} alt="" loading="lazy" decoding="async" />}
+            <span>{game.title}</span>
+          </a>
+        </td>
+        <td>{game.runLength}</td>
+        <td>{game.price}</td>
+        <td>{game.genreLabel}</td>
+        <td><span class="stamp" data-play={game.playstyle}>{game.playstyle}</span></td>
+        <td>{game.coOp}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+</div>
