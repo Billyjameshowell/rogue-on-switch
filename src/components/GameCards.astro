@@ -1,13 +1,25 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { plain, platformName } from '../lib/hubs.mjs';
-const { picks } = Astro.props;
+
+const { picks, assets } = Astro.props as {
+  picks: { slug: string; title: string; runLength: string; price: string; bestFor: string; platform?: string }[];
+  assets?: Map<string, { cover?: ImageMetadata }>;
+};
 ---
 <div class="related">
-  {picks.map((game) => (
-    <article>
-      <h2><a href={`/games/${game.slug}/`}>{game.title}</a></h2>
-      <p>{platformName(game)} | {plain(game.runLength)} | {plain(game.price)}</p>
-      <p>{plain(game.bestFor)}</p>
-    </article>
-  ))}
+  {picks.map((game) => {
+    const cover = assets?.get(game.slug)?.cover;
+    return (
+      <a class="game-card" href={`/games/${game.slug}/`}>
+        {cover && (
+          <Image class="card-cover" src={cover} width={480} height={270} alt="" loading="lazy" decoding="async" />
+        )}
+        <h2>{game.title}</h2>
+        <p class="game-card-meta">{platformName(game)} · {plain(game.runLength)} · {plain(game.price)}</p>
+        <p>{plain(game.bestFor)}</p>
+      </a>
+    );
+  })}
 </div>

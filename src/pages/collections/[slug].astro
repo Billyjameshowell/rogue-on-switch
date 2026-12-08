@@ -4,7 +4,9 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import CrossLinks from '../../components/CrossLinks.astro';
 import GameCards from '../../components/GameCards.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
 import { games } from '../../data/games';
+import { getGameAssetsBySiteSlug } from '../../data/research';
 import { collections, directoryPlan, documentTitle, plain, platformName } from '../../lib/hubs.mjs';
 
 export function getStaticPaths() {
@@ -12,6 +14,7 @@ export function getStaticPaths() {
 }
 
 const model = directoryPlan(games).collection(Astro.params.slug!);
+const assets = await getGameAssetsBySiteSlug();
 const first = model.picks[0];
 const crumbs = [
   { name: 'Home', href: '/' },
@@ -33,7 +36,8 @@ const crumbs = [
       <h2>{model.question}</h2>
       <p>{first.title} is the lowest regular US price in this set, at {plain(first.price)}.</p>
       <CrossLinks links={model.links} />
-      <GameCards picks={model.picks} />
+      <GameCards picks={model.picks} assets={assets} />
     </article>
   </main>
+  <SiteFooter />
 </BaseLayout>

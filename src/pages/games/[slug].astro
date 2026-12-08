@@ -4,6 +4,9 @@ import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import GameCards from '../../components/GameCards.astro';
+import GuidanceMark from '../../components/GuidanceMark.astro';
 import { games } from '../../data/games';
 import { getGameAssetsBySiteSlug, researchFacts } from '../../data/research';
 import { coverAlt, directoryPlan, documentTitle, gameH1, plain, platformName, priceNumber } from '../../lib/hubs.mjs';
@@ -90,8 +93,16 @@ const jsonLd = {
         </section>
       )}
       <h2>Is {game.title} right for you?</h2>
-      <p><strong>Best for:</strong> {plain(game.bestFor)}</p>
-      <p><strong>Skip if:</strong> {plain(game.skipIf)}</p>
+      <div class="verdict">
+        <div>
+          <h3>Best for</h3>
+          <p><GuidanceMark />{plain(game.bestFor)}</p>
+        </div>
+        <div>
+          <h3 class="skip">Skip if</h3>
+          <p><GuidanceMark variant="cross" />{plain(game.skipIf)}</p>
+        </div>
+      </div>
       <h2>What carries between runs?</h2>
       <p>{plain(game.progression)}</p>
       <h2>How does it play on {platformName(game)}?</h2>
@@ -102,15 +113,9 @@ const jsonLd = {
         <p>Source: <a href={game.sourceUrl}>Nintendo eShop</a> · Last checked {game.lastChecked}</p>
       )}
       <h2>Similar games on Nintendo Switch</h2>
-      <div class="related">
-        {model.related.map((item) => (
-          <article>
-            <h3><a href={`/games/${item.slug}/`}>{item.title}</a></h3>
-            <p>{item.playstyle} | {plain(item.runLength)}</p>
-          </article>
-        ))}
-      </div>
+      <GameCards picks={model.related} assets={assets} />
     </article>
   </main>
+  <SiteFooter />
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </BaseLayout>

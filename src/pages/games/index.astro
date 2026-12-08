@@ -2,10 +2,13 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
+import PixelBadge from '../../components/PixelBadge.astro';
+import PixelUiIcon from '../../components/PixelUiIcon.astro';
 import { games } from '../../data/games';
 import { getGameAssetsBySiteSlug, researchFacts } from '../../data/research';
-import { documentTitle, plain } from '../../lib/hubs.mjs';
+import { documentTitle, lowerMinutes, plain, priceNumber } from '../../lib/hubs.mjs';
 
 const gameAssets = await getGameAssetsBySiteSlug();
 const crumbs = [
@@ -13,39 +16,233 @@ const crumbs = [
   { name: 'Games' },
 ];
 const description = `All ${games.length} roguelikes, roguelites, and run-based hybrids on Nintendo Switch, with run length, US price, and co-op.`;
+const color = { Action: 'var(--action)', Cards: 'var(--cards)', Tactics: 'var(--tactics)', Shooter: 'var(--shooter)', 'Co-op': 'var(--coop)' } as const;
+const playstyles = ['Action', 'Cards', 'Tactics', 'Shooter', 'Co-op'] as const;
+const needs = [
+  ['', 'Any need'],
+  ['coop', 'Co-op'],
+  ['local', 'Local co-op'],
+  ['under20', 'Under $20'],
+  ['short', '20 min or less'],
+  ['easy', 'Easy start'],
+  ['switch2', 'Switch 2'],
+] as const;
+const rows = games.map((seed, index) => {
+  const asset = gameAssets.get(seed.slug);
+  const game = researchFacts(seed, asset?.entry) ?? seed;
+  const minutes = lowerMinutes(game);
+  const price = priceNumber(game);
+  return {
+    game,
+    cover: asset?.cover,
+    index,
+    minutes,
+    price,
+    search: [game.title, game.genre, game.playstyle, game.classification, game.coOp, game.difficulty, game.platform].join(' ').toLowerCase(),
+  };
+});
+const counts = Object.fromEntries(playstyles.map((name) => [name, rows.filter((row) => row.game.playstyle === name).length]));
 ---
 <BaseLayout title={documentTitle('All roguelikes on Nintendo Switch')} description={description} crumbs={crumbs}>
   <SiteHeader />
   <main class="shell">
     <Breadcrumb crumbs={crumbs} />
-    <section class="detail">
+    <section class="detail directory">
       <p class="kicker">The directory</p>
       <h1>All roguelikes on Nintendo Switch</h1>
-      <p>This is the full directory: {games.length} roguelikes, roguelites, and run-based hybrids. Each row shows the run length, regular US price, and co-op note from the same record as the game page.</p>
-      <table class="game-table">
-        <thead><tr><th>Game</th><th>Run length</th><th>Price</th><th>Genre</th><th>Playstyle</th><th>Co-op</th></tr></thead>
-        <tbody>
-          {games.map((seed) => {
-            const asset = gameAssets.get(seed.slug);
-            const game = researchFacts(seed, asset?.entry) ?? seed;
-            return (
-              <tr>
+      <p>This is the full directory: {games.length} roguelikes, roguelites, and run-based hybrids. Filter by name, playstyle, price, run length, or co-op. Every row uses the same record as the game page.</p>
+      <form class="finder" data-directory action="/games/" method="get">
+        <label class="finder-search">
+          <PixelUiIcon name="search" />
+          <span class="sr-only">Search the directory</span>
+          <input data-query name="q" type="search" placeholder="Search games" autocomplete="off" enterkeyhint="search" />
+        </label>
+        <div class="finder-row" role="group" aria-label="Playstyle">
+          <button class="chip is-on" type="button" data-group="playstyle" data-value="" aria-pressed="true">All</button>
+          {playstyles.map((name) => (
+            <button class="chip" type="button" data-group="playstyle" data-value={name} aria-pressed="false">{name} <span class="chip-count">{counts[name]}</span></button>
+          ))}
+        </div>
+        <div class="finder-row" role="group" aria-label="Need">
+          {needs.map(([value, label], index) => (
+            <button class:list={['chip', { 'is-on': index === 0 }]} type="button" data-group="need" data-value={value} aria-pressed={index === 0 ? 'true' : 'false'}>{label}</button>
+          ))}
+        </div>
+        <div class="finder-meta">
+          <p class="finder-count" data-count aria-live="polite">{games.length} games in the directory.</p>
+          <div class="finder-tools">
+            <label class="sort">
+              <span>Sort</span>
+              <select data-sort name="sort">
+                <option value="listed">Directory order</option>
+                <option value="price">Lowest price</option>
+                <option value="run">Shortest run</option>
+                <option value="title">A to Z</option>
+              </select>
+            </label>
+            <button class="chip" type="button" data-reset hidden>Clear</button>
+          </div>
+        </div>
+        <p class="finder-empty" data-empty hidden>Nothing in the directory matches. <button class="chip" type="button" data-reset>Clear filters</button></p>
+        <table class="game-table directory-table">
+          <thead><tr><th>Game</th><th>Run length</th><th>Price</th><th>Genre</th><th>Playstyle</th><th>Co-op</th><th>Difficulty</th></tr></thead>
+          <tbody>
+            {rows.map(({ game, cover, index, minutes, price, search }) => (
+              <tr
+                data-search={search}
+                data-playstyle={game.playstyle}
+                data-coop={game.coOp}
+                data-difficulty={game.difficulty}
+                data-platform={game.platform}
+                data-price={price ?? ''}
+                data-minutes={minutes ?? ''}
+                data-title={game.title}
+                data-order={index}
+              >
                 <td>
                   <a class="game-cell" href={`/games/${game.slug}/`}>
-                    {asset?.cover && <Image class="game-thumbnail" src={asset.cover} width={104} height={60} alt="" loading="lazy" decoding="async" />}
+                    {cover && <Image class="game-thumbnail" src={cover} width={168} height={96} alt="" loading="lazy" decoding="async" />}
                     <span>{game.title}</span>
                   </a>
                 </td>
-                <td>{plain(game.runLength)}</td>
-                <td>{plain(game.price)}</td>
-                <td>{plain(game.genre)}</td>
-                <td>{game.playstyle}</td>
-                <td>{plain(game.coOp)}</td>
+                <td data-label="Run length">{plain(game.runLength)}</td>
+                <td data-label="Price">{plain(game.price)}</td>
+                <td data-label="Genre">{plain(game.genre)}</td>
+                <td data-label="Playstyle"><PixelBadge label={game.playstyle} color={color[game.playstyle]} /></td>
+                <td data-label="Co-op">{plain(game.coOp)}</td>
+                <td data-label="Difficulty">{plain(game.difficulty)}</td>
               </tr>
-            );
-          })}
-        </tbody>
-      </table>
+            ))}
+          </tbody>
+        </table>
+      </form>
     </section>
   </main>
+  <SiteFooter />
 </BaseLayout>
+<script>
+  const root = document.querySelector<HTMLFormElement>('[data-directory]');
+  const query = root?.querySelector<HTMLInputElement>('[data-query]');
+  const sort = root?.querySelector<HTMLSelectElement>('[data-sort]');
+  const count = root?.querySelector<HTMLElement>('[data-count]');
+  const empty = root?.querySelector<HTMLElement>('[data-empty]');
+  const rows = [...(root?.querySelectorAll<HTMLTableRowElement>('tbody tr') ?? [])];
+
+  if (root && query && sort && count && empty && rows.length) {
+    const headerSearch = document.querySelector<HTMLInputElement>('#site-search');
+    const needs = new Set(['', 'coop', 'local', 'under20', 'short', 'easy', 'switch2']);
+    const playstyles = new Set(['', 'Action', 'Cards', 'Tactics', 'Shooter', 'Co-op']);
+    const sorts = new Set(['listed', 'price', 'run', 'title']);
+    const total = rows.length;
+
+    const selected = (group: string) => root.querySelector<HTMLButtonElement>(`[data-group="${group}"].is-on`)?.dataset.value ?? '';
+
+    const setGroup = (group: string, value: string) => {
+      root.querySelectorAll<HTMLButtonElement>(`[data-group="${group}"]`).forEach((button) => {
+        const on = (button.dataset.value ?? '') === value;
+        button.classList.toggle('is-on', on);
+        button.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    };
+
+    const readUrl = () => {
+      const params = new URLSearchParams(location.search);
+      query.value = params.get('q') ?? '';
+      const playstyle = params.get('playstyle') ?? '';
+      const need = params.get('need') ?? '';
+      const sortBy = params.get('sort') ?? 'listed';
+      if (playstyles.has(playstyle)) setGroup('playstyle', playstyle);
+      if (needs.has(need)) setGroup('need', need);
+      if (sorts.has(sortBy)) sort.value = sortBy;
+    };
+
+    const writeUrl = () => {
+      const params = new URLSearchParams();
+      const text = query.value.trim();
+      const playstyle = selected('playstyle');
+      const need = selected('need');
+      if (text) params.set('q', text);
+      if (playstyle) params.set('playstyle', playstyle);
+      if (need) params.set('need', need);
+      if (sort.value !== 'listed') params.set('sort', sort.value);
+      const next = params.toString();
+      const url = next ? `${location.pathname}?${next}` : location.pathname;
+      history.replaceState(null, '', url);
+    };
+
+    const numberOf = (value: string | undefined, missing: number) => {
+      if (value === undefined || value === '') return missing;
+      const parsed = Number(value);
+      return Number.isFinite(parsed) ? parsed : missing;
+    };
+
+    const apply = () => {
+      const text = query.value.trim().toLowerCase();
+      const playstyle = selected('playstyle');
+      const need = selected('need');
+      const ranked = [...rows].sort((a, b) => {
+        const title = (a.dataset.title ?? '').localeCompare(b.dataset.title ?? '');
+        if (sort.value === 'price') return numberOf(a.dataset.price, 9999) - numberOf(b.dataset.price, 9999) || title;
+        if (sort.value === 'run') return numberOf(a.dataset.minutes, 9999) - numberOf(b.dataset.minutes, 9999) || title;
+        if (sort.value === 'title') return title;
+        return numberOf(a.dataset.order, 0) - numberOf(b.dataset.order, 0);
+      });
+      const body = ranked[0]?.parentElement;
+      if (body) for (const row of ranked) body.appendChild(row);
+
+      let shown = 0;
+      for (const row of ranked) {
+        const price = numberOf(row.dataset.price, Number.NaN);
+        const minutes = numberOf(row.dataset.minutes, Number.NaN);
+        let ok = !text || (row.dataset.search ?? '').includes(text);
+        if (playstyle && row.dataset.playstyle !== playstyle) ok = false;
+        if (need === 'coop' && row.dataset.coop === 'No') ok = false;
+        if (need === 'local' && !/local/i.test(row.dataset.coop ?? '')) ok = false;
+        if (need === 'under20' && !(price < 20)) ok = false;
+        if (need === 'short' && !(minutes <= 20)) ok = false;
+        if (need === 'easy' && !/^easy\b/i.test(row.dataset.difficulty ?? '')) ok = false;
+        if (need === 'switch2' && row.dataset.platform !== 'Nintendo Switch 2') ok = false;
+        row.hidden = !ok;
+        if (ok) shown += 1;
+      }
+
+      const filtering = Boolean(text || playstyle || need || sort.value !== 'listed');
+      count.textContent = shown === total ? `${total} games in the directory.` : `${shown} of ${total} games`;
+      empty.hidden = shown !== 0;
+      root.querySelectorAll<HTMLButtonElement>('.finder-tools [data-reset]').forEach((button) => {
+        button.hidden = !filtering;
+      });
+      if (headerSearch) headerSearch.value = query.value;
+      writeUrl();
+    };
+
+    const reset = () => {
+      query.value = '';
+      sort.value = 'listed';
+      setGroup('playstyle', '');
+      setGroup('need', '');
+      apply();
+    };
+
+    readUrl();
+    apply();
+    query.addEventListener('input', apply);
+    query.addEventListener('search', apply);
+    sort.addEventListener('change', apply);
+    root.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const chip = target.closest<HTMLButtonElement>('[data-group]');
+      if (chip) {
+        setGroup(chip.dataset.group ?? '', chip.dataset.value ?? '');
+        apply();
+        return;
+      }
+      if (target.closest('[data-reset]')) reset();
+    });
+    root.addEventListener('submit', (event) => {
+      event.preventDefault();
+      apply();
+    });
+  }
+</script>

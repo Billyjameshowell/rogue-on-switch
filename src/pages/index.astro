@@ -8,6 +8,7 @@ import PixelButton from '../components/PixelButton.astro';
 import PixelBadge from '../components/PixelBadge.astro';
 import GuidanceMark from '../components/GuidanceMark.astro';
 import PixelUiIcon from '../components/PixelUiIcon.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { Image } from 'astro:assets';
 import { games } from '../data/games';
 import { getGameAssetsBySiteSlug, researchFacts } from '../data/research';
@@ -33,8 +34,8 @@ const description = 'Independent guides to roguelikes and roguelites on Nintendo
     <section class="hero">
       <div>
         <h1>Find your next<br />roguelike on<br /><em>Nintendo Switch.</em></h1>
-        <p>Rogue On Switch is an independent directory of roguelikes and roguelites you can play on Nintendo Switch. The lists sort games by how a run feels, what it costs, and whether a second player can join.</p>
-        <PixelButton href="#browse" label="Explore games" />
+        <p>Rogue On Switch is an independent directory of {games.length} roguelikes and roguelites you can play on Nintendo Switch. Search by name, or narrow a run by how it feels, what it costs, and whether a second player can join.</p>
+        <PixelButton href="/games/" label="Browse the directory" />
       </div>
       <div class="hero-art" aria-label="Pixel-art illustration of an explorer standing at a ruined dungeon gate, the homepage art for Rogue On Switch."></div>
     </section>
@@ -46,6 +47,7 @@ const description = 'Independent guides to roguelikes and roguelites on Nintendo
             <PixelIcon name={icon} label={`${name} playstyle`} />
             <b>{name}</b>
             <span>{copy}</span>
+            <small>{games.filter((game) => game.playstyle === name).length} games</small>
           </a>
         ))}
       </div>
@@ -81,7 +83,7 @@ const description = 'Independent guides to roguelikes and roguelites on Nintendo
     </section>
     <section class="section" id="browse">
       <div class="directory-head">
-        <p class="kicker">Browse games</p>
+        <p class="kicker">Five to start with</p>
         <div class="filters">
           {plan.home.filters.map((filter) => (
             <a class="filter" href={filter.href}>{filter.anchor}</a>
@@ -112,7 +114,8 @@ const description = 'Independent guides to roguelikes and roguelites on Nintendo
           })}
         </tbody>
       </table>
-      <p>Showing {featured.length} featured games from the directory of {games.length}.</p>
+      <p>These {featured.length} open the directory of {games.length}. The filters above open a full list for that need.</p>
+      <PixelButton href="/games/" label="See all games" />
     </section>
     <section class="section">
       <div class="field-guide">
@@ -139,9 +142,5 @@ const description = 'Independent guides to roguelikes and roguelites on Nintendo
       </div>
     </section>
   </main>
-  <footer class="footer">
-    <a class="brand" href="/"><strong>ROGUE</strong><span>ON SWITCH</span></a>
-    <p>Rogue On Switch is an independent editorial directory and is not affiliated with, endorsed by, or sponsored by any game developer, publisher, or platform holder.</p>
-    <span>About　 Contact　 Editorial Policy　 Privacy</span>
-  </footer>
+  <SiteFooter />
 </BaseLayout>
